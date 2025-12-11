@@ -1,36 +1,52 @@
-// const apiey = "34469dd6e995c17217ba5967aa2a38c9"
-// const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=fes"
-
-// async function checKWeather() {
-//     const reponse = await fetch(apiUrl `&appid=${apikey}`);
-//     var data = await reponse.json();
-
-//     console.log(data);
-    
-// }
-// checKWeather();
-
-// document.querySelector(".city").innerHTML = data.name;
-// document.querySelector(".temp").innerHTML = data.main.tem;
-// document.querySelector(".humidity").innerHTML = data.main.humidity;
-// document.querySelector(".wind").innerHTML = data.main.speed;
-
-
-
 const apikey = "34469dd6e995c17217ba5967aa2a38c9";
-const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=fes";
+const apiUrl =
+  "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
 
-async function checKWeather(){
-    const response = await fetch(`${apiUrl}&appid=${apikey}`);
-    const data = await response.json();
+  const serchBox = document.querySelector(".Serach input");
+   const serchBtn = document.querySelector(".Serach button");
+   const weahterIcon = document.querySelector(".Weather-icones");
 
-    console.log(data);
+ function checKWeather(city) {
+  fetch(`${apiUrl} ${city} &appid=${apikey}`)
+    .then((res) => res.json())
+    .then((data) => {
+      console.log(data);
 
-    document.querySelector(".city").innerHTML = data.name;
-    document.querySelector(".temp").innerHTML = data.main.temp;
-    document.querySelector(".humidity").innerHTML = data.main.humidity;
-    document.querySelector(".wind").innerHTML = data.wind.speed;
+      document.querySelector(".city").innerHTML = data.name;
+      document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+      document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+      document.querySelector(".wind").innerHTML = data.wind.speed;
+
+    if(data.weather[0].main == "clouds"){
+        weahterIcon.src = "images/clouds.png";
+    }  
+    else if(data.weather[0].main == "Clear"){
+        weahterIcon.src = "images/clear.png";
+
+    }
+    else if(data.weather[0].main == "Rain"){
+        weahterIcon.src = "images/rain.png";
+
+    }
+    else if(data.weather[0].main == "Drizzle"){
+        weahterIcon.src = "images/drizzle.png";
+
+    }
+    else if(data.weather[0].main == "Mist"){
+        weahterIcon.src = "images/mist.png";
+
+    }
+    });
 }
 
-checKWeather();
+
+serchBtn.addEventListener("click" , ()=>{
+    let city = serchBox.value
+
+    checKWeather(city);
+
+})
+
+
+
 
